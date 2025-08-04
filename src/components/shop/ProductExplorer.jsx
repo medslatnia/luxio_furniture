@@ -1,7 +1,12 @@
 "use client";
 import { useState, useEffect } from "react";
 import { supabase } from "../../lib/supabaseClient";
-import { Filter as FilterIcon, Search as SearchIcon } from "lucide-react";
+import {
+  Search as SearchIcon,
+  Filter as FilterIcon,
+  Grid as GridIcon,
+  ArrowUpDown,
+} from "lucide-react";
 import ProductGrid from "../ui/ProductGrid";
 
 export default function ProductExplorer({ limit = 12 }) {
@@ -34,36 +39,36 @@ export default function ProductExplorer({ limit = 12 }) {
 
   return (
     <div className="px-6">
-      {/* Search + Filter */}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-8 mb-6">
+      {/* Search & Icons Row */}
+      <div className="flex items-center justify-between mt-10 mb-8 gap-4">
         {/* Search Bar */}
-        <div className="relative w-full sm:w-1/2">
-          <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+        <div className="relative flex-1 max-w-xl">
+          <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
           <input
             type="text"
             placeholder="Search products..."
-            className="w-full border border-gray-300 rounded-md pl-10 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#B88E2F] focus:border-[#B88E2F]"
+            className="w-full bg-white border border-gray-300 rounded-md pl-12 pr-5 py-3 shadow-sm focus:outline-none focus:ring-1 focus:ring-[#B88E2F] focus:border-[#B88E2F] transition"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
 
-        {/* Filter Button */}
-        <button
-          onClick={() => setFilterOpen(!filterOpen)}
-          className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-100 transition"
-        >
-          <FilterIcon className="w-5 h-5 text-gray-600" />
-          <span className="text-sm font-medium">Filters</span>
-        </button>
-      </div>
-
-      {/* Filter Panel */}
-      {filterOpen && (
-        <div className="p-4 bg-gray-100 rounded-md mb-6">
-          <p className="text-gray-700">Filter options go here...</p>
+        {/* Icons */}
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setFilterOpen(!filterOpen)}
+            className="p-3 bg-white border border-gray-300 rounded-md shadow-sm hover:shadow-md hover:bg-gray-50 transition"
+          >
+            <FilterIcon className="w-5 h-5 text-gray-700" />
+          </button>
+          <button className="p-3 bg-white border border-gray-300 rounded-md shadow-sm hover:shadow-md hover:bg-gray-50 transition">
+            <GridIcon className="w-5 h-5 text-gray-700" />
+          </button>
+          <button className="p-3 bg-white border border-gray-300 rounded-md shadow-sm hover:shadow-md hover:bg-gray-50 transition">
+            <ArrowUpDown className="w-5 h-5 text-gray-700" />
+          </button>
         </div>
-      )}
+      </div>
 
       {/* Loader / Products */}
       {loading ? (
