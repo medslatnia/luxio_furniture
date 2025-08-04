@@ -3,6 +3,7 @@ import { useState } from "react";
 import { User, Search, Heart, ShoppingCart, Menu } from "lucide-react";
 import { useCart } from "../layout/CartContext"; // Make sure path is correct
 import CartPanel from "./CartPanel";
+import Link from "next/link";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,14 +27,19 @@ export default function Navbar() {
 
         {/* Desktop Nav Links */}
         <div className="hidden md:flex space-x-8">
-          {["Home", "Shop", "About", "Contact"].map((link, i) => (
-            <a
+          {[
+            { name: "Home", href: "/" },
+            { name: "Shop", href: "/shop" },
+            { name: "About", href: "/about" },
+            { name: "Contact", href: "/contact" },
+          ].map((link, i) => (
+            <Link
               key={i}
-              href="#"
+              href={link.href}
               className="text-[16px] font-medium text-black transition-all hover:text-[#B88E2F]"
             >
-              {link}
-            </a>
+              {link.name}
+            </Link>
           ))}
         </div>
 

@@ -1,8 +1,11 @@
+import ShopBanner from "../../components/shop/ShopBanner";
+import ProductExplorer from "../../components/shop/ProductExplorer";
+
 export default function ShopPage() {
   return (
     <div>
-      <h1>Shop Page</h1>
-      {/* your content */}
+      <ShopBanner />
+      <ProductExplorer limit={12} />
     </div>
   );
 }

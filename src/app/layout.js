@@ -2,6 +2,7 @@ import "./globals.css";
 import { poppins } from "../fonts";
 import Navbar from "../components/layout/Navbar.jsx";
 import { CartProvider } from "../components/layout/CartContext.jsx";
+import Footer from "../components/layout/Footer.jsx";
 
 export const metadata = {
   title: "Luxio",
@@ -16,6 +17,7 @@ export default function RootLayout({ children }) {
         <CartProvider>
           <Navbar />
           <main>{children}</main>
+          <Footer />
         </CartProvider>
       </body>
     </html>
