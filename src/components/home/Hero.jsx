@@ -21,8 +21,6 @@ export default function Hero() {
         className="object-cover object-bottom"
       />
 
-      {/* ❌ No gradient overlay */}
-
       {/* Content Box */}
       <div
         className={`absolute top-1/3 right-1/4 max-w-[400px] w-[90%] 
@@ -42,7 +40,8 @@ export default function Hero() {
           Discover Our New Collection
         </h1>
         <p className="mt-3 text-sm sm:text-base text-gray-600">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          Upgrade your space with timeless designs crafted for style, comfort,
+          and durability.
         </p>
         <button className="mt-6 bg-[#B88E2F] text-white px-6 py-3 rounded-md transition-transform duration-300 hover:scale-105 hover:bg-[#a87d28]">
           Buy Now

@@ -2,19 +2,18 @@ export default function Footer() {
   return (
     <footer className="bg-[#F9F1E7] px-6 sm:px-10 py-16">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm text-gray-700">
-        {/* Column 1: Logo & Address */}
+        {/* Column 1: Logo & About */}
         <div>
           <h2 className="text-2xl font-bold text-black mb-4">Luxio.</h2>
           <p className="leading-relaxed">
-            400 University Drive Suite 200
-            <br />
-            Coral Gables, FL 33134 USA
+            Elevate your living spaces with premium furniture designed for
+            style, comfort, and durability.
           </p>
         </div>
 
-        {/* Column 2: Navigation */}
+        {/* Column 2: Shop & Info */}
         <div>
-          <h3 className="text-lg font-semibold text-black mb-4">Quick Links</h3>
+          <h3 className="text-lg font-semibold text-black mb-4">Explore</h3>
           <ul className="space-y-2">
             <li>
               <a href="/" className="hover:underline">
@@ -28,7 +27,7 @@ export default function Footer() {
             </li>
             <li>
               <a href="/about" className="hover:underline">
-                About
+                About Us
               </a>
             </li>
             <li>
@@ -36,36 +35,50 @@ export default function Footer() {
                 Contact
               </a>
             </li>
+            <li>
+              <a href="/careers" className="hover:underline">
+                Careers
+              </a>
+            </li>
           </ul>
         </div>
 
-        {/* Column 3: Help */}
+        {/* Column 3: Customer Support */}
         <div>
-          <h3 className="text-lg font-semibold text-black mb-4">Help</h3>
+          <h3 className="text-lg font-semibold text-black mb-4">
+            Customer Support
+          </h3>
           <ul className="space-y-2">
             <li>
-              <a href="#" className="hover:underline">
-                Payment Options
+              <a href="/faq" className="hover:underline">
+                FAQ
               </a>
             </li>
             <li>
-              <a href="#" className="hover:underline">
-                Returns
+              <a href="/track-order" className="hover:underline">
+                Track Order
               </a>
             </li>
             <li>
-              <a href="#" className="hover:underline">
-                Privacy Policies
+              <a href="/returns" className="hover:underline">
+                Returns & Exchanges
+              </a>
+            </li>
+            <li>
+              <a href="/shipping" className="hover:underline">
+                Shipping Info
               </a>
             </li>
           </ul>
         </div>
 
-        {/* Column 4: Newsletter */}
+        {/* Column 4: Newsletter & Social */}
         <div>
-          <h3 className="text-lg font-semibold text-black mb-4">Newsletter</h3>
+          <h3 className="text-lg font-semibold text-black mb-4">
+            Stay Connected
+          </h3>
           <p className="mb-4 text-gray-600">
-            Subscribe to get updates & offers.
+            Join our community for exclusive deals and interior inspiration.
           </p>
           <form className="flex flex-col sm:flex-row items-center gap-2">
             <input
@@ -77,6 +90,19 @@ export default function Footer() {
               Subscribe
             </button>
           </form>
+
+          {/* Social Media Icons */}
+          <div className="flex gap-4 mt-4">
+            <a href="#" className="hover:opacity-70">
+              Instagram
+            </a>
+            <a href="#" className="hover:opacity-70">
+              TikTok
+            </a>
+            <a href="#" className="hover:opacity-70">
+              Pinterest
+            </a>
+          </div>
         </div>
       </div>
 

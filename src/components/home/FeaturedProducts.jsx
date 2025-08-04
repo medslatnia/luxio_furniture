@@ -12,6 +12,7 @@ export default function FeaturedProducts() {
       const { data, error } = await supabase
         .from("products")
         .select("*")
+        .order("id", { ascending: true })
         .limit(8);
 
       if (error) {
@@ -25,15 +26,28 @@ export default function FeaturedProducts() {
     fetchProducts();
   }, []);
 
-  if (loading) return <p className="text-center">Loading...</p>;
+  if (loading)
+    return (
+      <div className="flex justify-center items-center h-64">
+        <div className="w-12 h-12 border-4 border-[#B88E2F] border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
   if (!products.length)
     return <p className="text-center">No products found.</p>;
 
   return (
     <section className="py-12 text-center bg-white">
-      <h2 className="text-2xl font-bold mb-8">Our Products</h2>
+      {/* Title */}
+      <h2 className="text-2xl font-bold">Our Products</h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 px-4 sm:px-6">
+      {/* New descriptive text */}
+      <p className="text-gray-600 text-sm mt-2 mb-8">
+        Explore our latest collection of premium products designed to match your
+        style and comfort.
+      </p>
+
+      {/* Products grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 px-4 sm:px-6">
         {products.map((product) => (
           <div key={product.id} className="flex justify-center">
             <ProductCard {...product} />
@@ -41,8 +55,9 @@ export default function FeaturedProducts() {
         ))}
       </div>
 
-      <button className="mt-10 border border-[#B88E2F] text-[#B88E2F] px-6 py-3 hover:bg-[#B88E2F] hover:text-white transition">
-        Show More
+      {/* Button */}
+      <button className="mt-10 bg-[#B88E2F] text-white px-6 py-3 font-medium rounded-md transition-transform duration-300 hover:scale-105 hover:bg-white-800">
+        Show Shop
       </button>
     </section>
   );

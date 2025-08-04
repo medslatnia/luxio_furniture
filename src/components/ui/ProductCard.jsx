@@ -10,7 +10,7 @@ export default function ProductCard({
   label,
 }) {
   return (
-    <div className="relative group w-[250px] h-[420px] bg-[#F4F5F7] rounded-lg shadow hover:shadow-lg overflow-hidden transition-all duration-300">
+    <div className="relative group w-[280px] h-[440px] bg-[#F4F5F7] rounded-lg shadow hover:shadow-lg overflow-hidden transition-all duration-300">
       {/* Label */}
       {label && (
         <span className="absolute top-3 left-3 z-10 bg-red-500 text-white text-xs px-2 py-1 rounded">
@@ -37,9 +37,9 @@ export default function ProductCard({
           <p className="text-xs text-gray-500 mt-1">{description}</p>
         </div>
         <div className="mt-2">
-          <p className="text-sm font-semibold text-[#B88E2F]">Rp {price}</p>
+          <p className="text-sm font-semibold text-[#B88E2F]">{price}$</p>
           {old_price && (
-            <p className="text-xs text-gray-400 line-through">Rp {old_price}</p>
+            <p className="text-xs text-gray-400 line-through">{old_price}$</p>
           )}
         </div>
       </div>
