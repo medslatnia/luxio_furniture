@@ -1,12 +1,13 @@
 "use client";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useCart } from "./CartContext";
 import { Plus, Minus, Trash2 } from "lucide-react";
 
 export default function CartPanel() {
   const { cart, addToCart, decreaseQuantity, removeFromCart } = useCart();
+  const router = useRouter();
 
-  // Calculate total price
   const totalPrice = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -28,8 +29,11 @@ export default function CartPanel() {
                   key={item.id}
                   className="flex items-center justify-between"
                 >
-                  {/* Product Info */}
-                  <div className="flex items-center space-x-3">
+                  {/* Product Info (Clickable) */}
+                  <div
+                    onClick={() => router.push(`/product/${item.id}`)}
+                    className="flex items-center space-x-3 cursor-pointer hover:opacity-80 transition"
+                  >
                     <div className="relative w-12 h-12">
                       <Image
                         src={item.image}
@@ -55,7 +59,7 @@ export default function CartPanel() {
                       <Minus size={14} />
                     </button>
                     <button
-                      onClick={() => addToCart(item)}
+                      onClick={() => addToCart({ ...item, quantity: 1 })}
                       className="p-1 border rounded hover:bg-gray-100"
                     >
                       <Plus size={14} />
@@ -76,7 +80,10 @@ export default function CartPanel() {
               <p className="text-sm font-semibold">
                 Total: ${totalPrice.toFixed(2)}
               </p>
-              <button className="mt-2 w-full bg-[#B88E2F] text-white py-2 rounded hover:bg-[#a77c28] transition">
+              <button
+                onClick={() => router.push("/checkout")}
+                className="mt-2 w-full bg-[#B88E2F] text-white py-2 rounded hover:bg-[#a77c28] transition"
+              >
                 Go to Payment
               </button>
             </div>

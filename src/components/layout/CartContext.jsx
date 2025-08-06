@@ -11,29 +11,41 @@ export function CartProvider({ children }) {
   const [cart, setCart] = useState([]);
   const [isOpen, setIsOpen] = useState(false);
 
+  // Helper: identify unique item by id + options
+  const getKey = (item) =>
+    `${item.id}-${item.selectedColor || "default"}-${
+      item.selectedSize || "default"
+    }`;
+
   // Add or increase quantity
   const addToCart = (product) => {
-    setCart((prev) => {
-      const exists = prev.find((item) => item.id === product.id);
-      if (exists) {
-        return prev.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
+    const key = getKey(product);
+
+    setCart((prevCart) => {
+      const existingItem = prevCart.find((item) => getKey(item) === key);
+      const qty = Math.max(1, product.quantity || 1);
+
+      if (existingItem) {
+        return prevCart.map((item) =>
+          getKey(item) === key
+            ? { ...item, quantity: item.quantity + qty }
             : item
         );
+      } else {
+        return [...prevCart, { ...product, quantity: qty }];
       }
-      return [...prev, { ...product, quantity: 1 }];
     });
   };
 
   // Decrease quantity or remove if it reaches 0
   const decreaseQuantity = (id) => {
-    setCart((prev) =>
-      prev
-        .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity - 1 } : item
-        )
-        .filter((item) => item.quantity > 0)
+    setCart(
+      (prev) =>
+        prev
+          .map((item) =>
+            item.id === id ? { ...item, quantity: item.quantity - 1 } : item
+          )
+          .filter((item) => item.quantity > 0) // Removes items only when quantity hits 0
     );
   };
 
