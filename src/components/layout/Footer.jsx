@@ -1,3 +1,5 @@
+"use client";
+
 export default function Footer() {
   return (
     <footer className="bg-[#F9F1E7] px-6 sm:px-10 py-16">
@@ -15,31 +17,16 @@ export default function Footer() {
         <div>
           <h3 className="text-lg font-semibold text-black mb-4">Explore</h3>
           <ul className="space-y-2">
-            <li>
-              <a href="/" className="hover:underline">
-                Home
-              </a>
-            </li>
-            <li>
-              <a href="/shop" className="hover:underline">
-                Shop
-              </a>
-            </li>
-            <li>
-              <a href="/about" className="hover:underline">
-                About Us
-              </a>
-            </li>
-            <li>
-              <a href="/contact" className="hover:underline">
-                Contact
-              </a>
-            </li>
-            <li>
-              <a href="/careers" className="hover:underline">
-                Careers
-              </a>
-            </li>
+            {["Home", "Shop", "About Us", "Contact", "Careers"].map((item) => (
+              <li key={item}>
+                <button
+                  onClick={(e) => e.preventDefault()}
+                  className="hover:underline cursor-pointer text-left"
+                >
+                  {item}
+                </button>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -49,26 +36,18 @@ export default function Footer() {
             Customer Support
           </h3>
           <ul className="space-y-2">
-            <li>
-              <a href="/faq" className="hover:underline">
-                FAQ
-              </a>
-            </li>
-            <li>
-              <a href="/track-order" className="hover:underline">
-                Track Order
-              </a>
-            </li>
-            <li>
-              <a href="/returns" className="hover:underline">
-                Returns & Exchanges
-              </a>
-            </li>
-            <li>
-              <a href="/shipping" className="hover:underline">
-                Shipping Info
-              </a>
-            </li>
+            {["FAQ", "Track Order", "Returns & Exchanges", "Shipping Info"].map(
+              (item) => (
+                <li key={item}>
+                  <button
+                    onClick={(e) => e.preventDefault()}
+                    className="hover:underline cursor-pointer text-left"
+                  >
+                    {item}
+                  </button>
+                </li>
+              )
+            )}
           </ul>
         </div>
 
@@ -80,28 +59,34 @@ export default function Footer() {
           <p className="mb-4 text-gray-600">
             Join our community for exclusive deals and interior inspiration.
           </p>
-          <form className="flex flex-col sm:flex-row items-center gap-2">
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="flex flex-col sm:flex-row items-center gap-2"
+          >
             <input
               type="email"
               placeholder="Email address"
               className="w-full sm:w-auto flex-1 px-4 py-2 border border-gray-300 rounded-md"
             />
-            <button className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800">
+            <button
+              type="button"
+              className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 transition-all"
+            >
               Subscribe
             </button>
           </form>
 
-          {/* Social Media Icons */}
+          {/* Social Media */}
           <div className="flex gap-4 mt-4">
-            <a href="#" className="hover:opacity-70">
-              Instagram
-            </a>
-            <a href="#" className="hover:opacity-70">
-              TikTok
-            </a>
-            <a href="#" className="hover:opacity-70">
-              Pinterest
-            </a>
+            {["Instagram", "TikTok", "Pinterest"].map((item) => (
+              <button
+                key={item}
+                onClick={(e) => e.preventDefault()}
+                className="hover:opacity-70 cursor-pointer"
+              >
+                {item}
+              </button>
+            ))}
           </div>
         </div>
       </div>

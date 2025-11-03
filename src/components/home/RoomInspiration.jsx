@@ -1,10 +1,12 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation"; // ✅ import router
 
 export default function RoomInspiration() {
   const sectionRef = useRef(null);
   const [visible, setVisible] = useState(false);
+  const router = useRouter(); // ✅ initialize router
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -46,7 +48,10 @@ export default function RoomInspiration() {
             Our designers have crafted a collection of stunning room prototypes
             to spark your imagination.
           </p>
-          <button className="bg-black text-white px-6 py-3 font-medium rounded-md transition-transform duration-300 hover:scale-105 hover:bg-gray-800">
+          <button
+            onClick={() => router.push("/shop")} // ✅ now works!
+            className="bg-black text-white px-6 py-3 font-medium rounded-md transition-transform duration-300 hover:scale-105 hover:bg-gray-800"
+          >
             Explore More
           </button>
         </div>

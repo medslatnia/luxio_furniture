@@ -1,9 +1,11 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
+  const router = useRouter(); // ✅ fix
 
   useEffect(() => {
     const timeout = setTimeout(() => setIsVisible(true), 100);
@@ -43,7 +45,10 @@ export default function Hero() {
           Upgrade your space with timeless designs crafted for style, comfort,
           and durability.
         </p>
-        <button className="mt-6 bg-[#B88E2F] text-white px-6 py-3 rounded-md transition-transform duration-300 hover:scale-105 hover:bg-[#a87d28]">
+        <button
+          onClick={() => router.push("/shop")}
+          className="mt-6 bg-[#B88E2F] text-white px-6 py-3 rounded-md transition-all duration-300 hover:scale-105 hover:bg-[#a87d28]"
+        >
           Buy Now
         </button>
       </div>

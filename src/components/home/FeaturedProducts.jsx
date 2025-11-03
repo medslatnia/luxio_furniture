@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabaseClient";
+import { useRouter } from "next/navigation";
 import ProductCard from "../ui/ProductCard";
 
 export default function FeaturedProducts() {
@@ -56,7 +57,10 @@ export default function FeaturedProducts() {
       </div>
 
       {/* Button */}
-      <button className="mt-10 bg-[#B88E2F] text-white px-6 py-3 font-medium rounded-md transition-transform duration-300 hover:scale-105 hover:bg-white-800">
+      <button
+        onClick={() => (window.location.href = "/shop")}
+        className="mt-10 bg-[#B88E2F] text-white px-6 py-3 font-medium rounded-md transition-transform duration-300 hover:scale-105 hover:bg-white-800"
+      >
         Show Shop
       </button>
     </section>

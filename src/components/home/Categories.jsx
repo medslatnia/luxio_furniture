@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 
 const categories = [
   { name: "Dining", image: "/images/dining.png" },
@@ -12,6 +13,7 @@ export default function Categories() {
   const [visibleIndexes, setVisibleIndexes] = useState([]);
   const sectionRef = useRef(null);
   const [hasAnimated, setHasAnimated] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -28,15 +30,8 @@ export default function Categories() {
       { threshold: 0.2 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => sectionRef.current && observer.unobserve(sectionRef.current);
   }, [hasAnimated]);
 
   return (
@@ -70,7 +65,10 @@ export default function Categories() {
               {/* Overlay */}
               <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300" />
               {/* See More Button */}
-              <button className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 group-hover:-translate-y-1/3 transition-all duration-300 bg-white text-black px-4 py-2 rounded-md shadow-md text-sm hover:scale-105">
+              <button
+                onClick={() => router.push("/shop")}
+                className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 group-hover:-translate-y-1/3 transition-all duration-300 bg-white text-black px-4 py-2 rounded-md shadow-md text-sm hover:scale-105"
+              >
                 See more
               </button>
             </div>

@@ -46,7 +46,11 @@ export default function Navbar() {
         {/* Right: Icons */}
         <div className="hidden md:flex items-center space-x-6 text-black relative">
           <User className="w-5 h-5 cursor-pointer transition-transform hover:scale-110" />
-          <Search className="w-5 h-5 cursor-pointer transition-transform hover:scale-110" />
+          <Search
+            onClick={() => (window.location.href = "/shop")}
+            className="w-5 h-5 cursor-pointer transition-transform hover:scale-110"
+          />
+
           <Heart className="w-5 h-5 cursor-pointer transition-transform hover:scale-110" />
 
           {/* Cart Icon with Badge */}
