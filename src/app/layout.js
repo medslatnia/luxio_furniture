@@ -7,6 +7,9 @@ import Footer from "../components/layout/Footer.jsx";
 export const metadata = {
   title: "Luxio",
   description: "Luxurious furniture",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({ children }) {
